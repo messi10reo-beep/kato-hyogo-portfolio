@@ -1,6 +1,11 @@
 /* Portfolio site motion: particle figures, HUD, scroll reveals. Plain JS + GSAP ScrollTrigger. */
 (() => {
   "use strict";
+  // Always open at the top (the hero), even from a #chapter link or a restored scroll position.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+  addEventListener("pagehide", () => window.scrollTo(0, 0));
   const doc = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
@@ -345,6 +350,7 @@
     P.brightTo = 1;
     if (!hasGsap || reduced) { staticFallback(); return; }
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.clearScrollMemory("manual"); // keep opening at the hero on reload
     setupPhones(); // pin first so later triggers include its spacing
     setupReveals(); setupQuote(); setupCounters(); setupMarquee(); setupStages(); setupProgress();
     ScrollTrigger.refresh();

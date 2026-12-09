@@ -44,6 +44,8 @@ body:not(.is-loading) .loader { opacity: 0; visibility: hidden; }
 
 /* HUD */
 .hud { position: fixed; left: 0; right: 0; top: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); mix-blend-mode: difference; }
+/* Shade behind the fixed header so scrolling headings never collide with it */
+body::after { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 112px; z-index: 49; pointer-events: none; background: linear-gradient(to bottom, rgba(7,7,10,.97) 0, rgba(7,7,10,.92) 58%, rgba(7,7,10,0) 100%); }
 .hud-brand { font: 900 15px/1 var(--disp); font-stretch: 125%; letter-spacing: .02em; display: flex; align-items: center; gap: 14px; }
 .hud-brand span { font: 400 12px/1 var(--jp); color: var(--sub); padding-left: 14px; border-left: 1px solid var(--line); }
 .hud-nav { display: flex; gap: clamp(12px, 2vw, 28px); font: 600 11px/1 var(--mono); letter-spacing: .14em; }
@@ -259,6 +261,7 @@ main { position: relative; z-index: 2; }
   .hud-prog { width: 70px; }
   .mail { font-size: 19px; font-stretch: 100%; }
   .hud-xy span:nth-child(-n+2) { display: none; }
+  body::after { height: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fx-grain, .hero-scroll i { animation: none; }

@@ -263,3 +263,5 @@ main { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   .fx-grain, .hero-scroll i { animation: none; }
 }
+
+.rows a.src { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
